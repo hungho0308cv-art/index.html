@@ -99,6 +99,110 @@
     .tag { color: #7ee787; }
     h1 { font-size: 20px; margin: 10px 0 12px; color: #fff; font-family: system-ui, sans-serif; }
 
+    /* === PHẦN MỞ ĐẦU & GIỚI THIỆU HẤP DẪN === */
+    .prologue-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 10px;
+      border-radius: 10px;
+      background: rgba(11, 14, 20, 0.85);
+      border: 1px solid rgba(121, 192, 255, 0.28);
+      font-size: 12px;
+    }
+    .prologue-title {
+      color: #79c0ff;
+      font-weight: 700;
+    }
+    .prologue-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #b4bece;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7ee787;
+      box-shadow: 0 0 10px #7ee787;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .intro-card {
+      position: relative;
+      margin: 0 0 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(126, 231, 135, 0.08), rgba(255, 130, 175, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      overflow: hidden;
+    }
+    .intro-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: linear-gradient(180deg, #ff8fab, #7ee787, #79c0ff);
+    }
+    .intro-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .intro-badge {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff8fab;
+      font-weight: 700;
+    }
+    .intro-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .intro-chip {
+      font-size: 11px;
+      color: #d6dde8;
+      background: rgba(11, 14, 20, 0.72);
+      border: 1px solid rgba(126, 231, 135, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .intro-text {
+      font-size: 13px;
+      color: #dce3ee;
+    }
+    .intro-quote {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      color: #ffd6a5;
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 7px;
+      height: 13px;
+      background: #7ee787;
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blink 1s steps(2, start) infinite;
+    }
+    @keyframes blink { to { opacity: 0; } }
+
     .meme-stage {
       display: grid;
       grid-template-columns: 118px 1fr;
@@ -190,6 +294,29 @@
       <h1 id="headline"></h1>
       <p id="subLine"></p>
 
+      <!-- Phần mở đầu & giới thiệu -->
+      <div class="prologue-banner">
+        <span class="prologue-title">BOOT // Giao thức dỗ bé v2.6</span>
+        <span class="prologue-meta">
+          <span class="pulse-dot"></span>
+          <span id="prologueStatus">Đang dò tín hiệu dỗi...</span>
+        </span>
+      </div>
+
+      <section class="intro-card" aria-label="Giới thiệu">
+        <div class="intro-top">
+          <span class="intro-badge">♥ Exclusive Dispatch • Dành riêng cho cục cưng</span>
+          <span class="tag" style="font-size:11px;">SLA: 0.0s • Ưu tiên tuyệt đối</span>
+        </div>
+        <p class="intro-text" id="introTyped"></p>
+        <p class="intro-quote" id="introQuote">“Cãi thắng thì được gì đâu, bằng cách chốt quán ngon rồi nắm tay Hưn đi ăn.”</p>
+        <div class="intro-chips">
+          <span class="intro-chip">Đồ uống lạnh sẵn sàng</span>
+          <span class="intro-chip">Miễn tranh luận 100%</span>
+          <span class="intro-chip">Nút Từ chối biết né</span>
+        </div>
+      </section>
+
       <div class="meme-stage">
         <img id="memeImg" alt="meme" />
         <div>
@@ -232,6 +359,15 @@
       targetName: "Hưn",
       headline: "ERR_REASON_NOT_FOUND: Hôm nay dỗi vì chuyện gì?",
       subLine: "Hệ thống ghi nhận 3 khả năng cao nhất: đói, buồn ngủ, hoặc tự nhiên thấy ghét.",
+      prologueBeats: [
+        "00:01 // Phát hiện Hưn đang mở nhật ký...",
+        "00:02 // Tắt chế độ giải thích dài dòng, bật chế độ chiều chuộng.",
+        "00:03 // Sẵn sàng nhận biên bản hòa giải."
+      ],
+      introLines: [
+        "Chào mừng người nắm giữ toàn bộ quyền truy cập trái tim anh. Dù hôm nay có đang dỗi nhẹ hay muốn ăn cả thế giới, biên bản này vẫn mở sẵn để dỗ cục dàng.",
+        "Gợi ý nhanh: bật nhạc ở góc trên, kéo thanh chịu đựng cho vui, rồi chốt kèo để đổi màu hệ thống sang chế độ hòa bình."
+      ],
       rewardText: "Quyền chọn quán hôm nay thuộc về bên bé iu. Hiệu lực: ngay bây giờ.",
       audioFile: "", // vd: "./yeu-la-tha-thu.mp3"
       memes: [
@@ -251,6 +387,8 @@
     const cmdLine = document.getElementById("cmdLine");
     const headline = document.getElementById("headline");
     const subLine = document.getElementById("subLine");
+    const prologueStatus = document.getElementById("prologueStatus");
+    const introTyped = document.getElementById("introTyped");
     const memeImg = document.getElementById("memeImg");
     const memeCap = document.getElementById("memeCap");
     const memeSub = document.getElementById("memeSub");
@@ -269,6 +407,36 @@
     cmdLine.textContent = `$ ./check_mood.sh --target=${CONFIG.targetName}`;
     headline.textContent = CONFIG.headline;
     subLine.textContent = CONFIG.subLine;
+
+    // Nhịp mở đầu xoay vòng ngắn gọn
+    (function runPrologueBeats() {
+      let beat = 0;
+      prologueStatus.textContent = CONFIG.prologueBeats[0];
+      setInterval(() => {
+        beat = (beat + 1) % CONFIG.prologueBeats.length;
+        prologueStatus.textContent = CONFIG.prologueBeats[beat];
+      }, 2800);
+    })();
+
+    // Hiệu ứng gõ chữ cho phần giới thiệu
+    (function runIntroTypewriter() {
+      const fullText = CONFIG.introLines.join(" ");
+      let i = 0;
+      const cursor = document.createElement("span");
+      cursor.className = "cursor-blink";
+      introTyped.textContent = "";
+      introTyped.appendChild(cursor);
+
+      const step = () => {
+        if (i <= fullText.length) {
+          introTyped.textContent = fullText.slice(0, i);
+          introTyped.appendChild(cursor);
+          i++;
+          setTimeout(step, 18);
+        }
+      };
+      step();
+    })();
 
     // === NỀN CANVAS WAO (Matrix + Mesh + Shockwaves) ===
     const bgCanvas = document.getElementById("bgCanvas");
@@ -505,7 +673,7 @@
       playSfx("ok");
       spawnWave(window.innerWidth * 0.5, window.innerHeight * 0.5, 2.2);
       signedText =
-        `[OK] Đã đóng hồ sơ${CONFIG.targetName} (chịu đựng: ${slider.value}%).\n` +
+        `[OK] Đã đóng hồ sơ ${CONFIG.targetName} (chịu đựng: ${slider.value}%).\n` +
         `[RECEIPT] ${CONFIG.rewardText}`;
       log.textContent = signedText;
       copyBtn.style.display = "inline-block";
@@ -515,6 +683,12 @@
       if (!signedText) return;
       try { await navigator.clipboard.writeText(signedText); copyBtn.textContent = "Đã copy!"; }
       catch { copyBtn.textContent = "Chụp màn hình nhé"; }
+      setTimeout(() => (copyBtn.textContent = "Copy biên bản"), 1800);
+    });
+  </script>
+</body>
+</html>
+
       setTimeout(() => (copyBtn.textContent = "Copy biên bản"), 1800);
     });
   </script>
